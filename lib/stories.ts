@@ -104,7 +104,9 @@ export function normaliseStories(raw: unknown): StoryDraft[] {
 /** "www.reuters.com" → "reuters.com" */
 export function hostLabel(url: string): string {
   try {
-    return new URL(url).hostname.replace(/^www\./, '')
+    const host = new URL(url).hostname.replace(/^www\./, '')
+    // A Google News link says nothing about the publisher.
+    return host === 'news.google.com' ? 'Google News' : host
   } catch {
     return url.slice(0, 40)
   }
@@ -117,7 +119,7 @@ export function hostLabel(url: string): string {
  */
 export function resolveStorySources(
   content: BriefContent,
-  refs: { byId: Record<string, string> },
+  refs: { byId: Record<string, string>; labelById?: Record<string, string> },
 ): { stories: number; withSources: number } {
   const stories = (content.stories ?? []) as StoryDraft[]
   let withSources = 0
@@ -126,10 +128,12 @@ export function resolveStorySources(
     const sources: StorySource[] = []
     for (const raw of story.source_ids ?? []) {
       const m = String(raw).match(/S\d+/i)
-      const url = m ? refs.byId[m[0].toUpperCase()] : undefined
+      const id = m ? m[0].toUpperCase() : ''
+      const url = id ? refs.byId[id] : undefined
       if (!url || seen.has(normaliseUrl(url))) continue
       seen.add(normaliseUrl(url))
-      sources.push({ url, label: hostLabel(url) })
+      // The publisher the signal line named ("Reuters") reads better than the link's host.
+      sources.push({ url, label: refs.labelById?.[id] ?? hostLabel(url) })
       if (sources.length >= 4) break
     }
     delete story.source_ids
