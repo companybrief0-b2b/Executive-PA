@@ -30,6 +30,8 @@ function tidyUrl(raw: string): string {
 export interface SourceRefs {
   /** "S12" → the real URL */
   byId: Record<string, string>
+  /** "S12" → the publisher the signal line names ("Reuters"), when it names one */
+  labelById?: Record<string, string>
 }
 
 /**
@@ -38,9 +40,10 @@ export interface SourceRefs {
  */
 export function assignSourceRefs(signals: string): { text: string; refs: SourceRefs } {
   const byId: Record<string, string> = {}
+  const labelById: Record<string, string> = {}
   const idByUrl = new Map<string, string>()
   let next = 1
-  const text = signals.replace(URL_TOKEN, (_whole, rawUrl: string) => {
+  const text = signals.replace(URL_TOKEN, (_whole, rawUrl: string, offset: number, full: string) => {
     const url = tidyUrl(rawUrl)
     const key = normaliseUrl(url)
     let id = idByUrl.get(key)
@@ -49,9 +52,29 @@ export function assignSourceRefs(signals: string): { text: string; refs: SourceR
       idByUrl.set(key, id)
       byId[id] = url
     }
+    if (!labelById[id]) {
+      const publisher = publisherFromLine(full.slice(full.lastIndexOf('\n', offset) + 1, offset))
+      if (publisher) labelById[id] = publisher
+    }
     return `[REF: ${id}]`
   })
-  return { text, refs: { byId } }
+  return { text, refs: { byId, labelById } }
+}
+
+const GENERIC_PUBLISHER = /^(google news|newsdata(\.io)?|gdelt|news|rss|source|unknown)$/i
+
+/**
+ * The publisher a signal line names. Lines read `Publisher: "Title" …` or
+ * `Publisher (detail): "Title" …`, so the name is the text before the first colon or
+ * bracket. Returns null when the line names no usable publisher.
+ */
+export function publisherFromLine(line: string): string | null {
+  const text = line.trim().replace(/^[-•*]\s*/, '')
+  const m = text.match(/^([^:"“(\n]{2,60}?)\s*(?:\(|:)/)
+  if (!m) return null
+  const name = m[1].trim()
+  if (!name || name.length > 45 || GENERIC_PUBLISHER.test(name)) return null
+  return name
 }
 
 export interface CitationStats { items: number; cited: number; removed: number }
