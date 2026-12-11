@@ -3,31 +3,13 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import { usePathname } from 'next/navigation'
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 
 // ── Icons ─────────────────────────────────────────────────────────────────────
-const HomeIcon = () => (
-  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75}
-      d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
-  </svg>
-)
-const DocumentIcon = () => (
-  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75}
-      d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-  </svg>
-)
 const IntelIcon = () => (
   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75}
       d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-  </svg>
-)
-const SocialIcon = () => (
-  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75}
-      d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z" />
   </svg>
 )
 const SettingsIcon = () => (
@@ -56,7 +38,6 @@ const MergeIcon = () => (
 )
 
 // Sub-nav icons (smaller)
-const SmHomeIcon    = () => <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" /></svg>
 const SmDocIcon     = () => <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
 const SmNewsIcon    = () => <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z" /></svg>
 const SmInternalIcon= () => <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" /></svg>
@@ -71,21 +52,12 @@ const SmGlobeIcon   = () => <svg className="w-4 h-4" fill="none" stroke="current
 const SmChipIcon    = () => <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M9 3H7a2 2 0 00-2 2v2M9 3h6M9 3v2m6-2h2a2 2 0 012 2v2m0 0V7m0 4v2m0 4v2m0-8h2m-2 4h2M3 9h2m-2 4h2M7 21h2m4 0h2m-8-6H5a2 2 0 01-2-2v-2" /></svg>
 const SmSupplyIcon  = () => <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" /></svg>
 const SmMergeIcon   = () => <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M8 7h4m0 0V3m0 4l6 6m-6-6l-6 6m6 6v4m0-4l6-6m-6 6l-6-6" /></svg>
+const SmFeedIcon    = () => <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15z" /></svg>
 const SmOverviewIcon= () => <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M4 6h16M4 10h16M4 14h16M4 18h16" /></svg>
 
 // ── Primitives ────────────────────────────────────────────────────────────────
 
-type MainSection = 'home' | 'briefs' | 'intel' | 'social' | 'settings'
 type BriefSection = 'brief' | 'intelligence' | 'ma' | 'settings'
-
-function detectMainSection(path: string): MainSection {
-  if (path === '/dashboard') return 'home'
-  if (path.startsWith('/briefs')) return 'briefs'
-  if (path === '/company-news' || path === '/internal') return 'intel'
-  if (path === '/saved' || path === '/notifications' || path === '/me') return 'social'
-  if (path === '/profile' || path.startsWith('/settings') || path === '/admin') return 'settings'
-  return 'home'
-}
 
 function RailBtn({
   icon, label, active, onClick,
@@ -145,19 +117,14 @@ export default function Sidebar() {
   const briefId = briefMatch ? briefMatch[1] : null
   const insideBrief = briefId !== null
 
+  // Which rail tab is open inside a brief. Remembered per page; a new page starts on "Brief".
+  const [picked, setPicked] = useState<{ path: string; section: BriefSection } | null>(null)
+  const briefSection: BriefSection = picked && picked.path === pathname ? picked.section : 'brief'
+
   // ── Brief sidebar ────────────────────────────────────────────────────────
   if (insideBrief) {
     const briefBase = `/briefs/${briefId}`
     const currentSegment = pathname.replace(briefBase, '').replace(/^\//, '')
-
-    const detectBriefSection = (p: string): BriefSection => {
-      if (p === briefBase || currentSegment === 'full' || currentSegment.startsWith('article')) return 'brief'
-      if (p === '/profile' || p.startsWith('/settings') || p === '/admin') return 'settings'
-      return 'brief'
-    }
-
-    const [briefSection, setBriefSection] = useState<BriefSection>(() => detectBriefSection(pathname))
-    useEffect(() => { setBriefSection(detectBriefSection(pathname)) }, [pathname])
 
     const sections: { id: BriefSection; icon: React.ReactNode; label: string }[] = [
       { id: 'brief',        icon: <OverviewIcon />, label: 'Brief' },
@@ -184,7 +151,7 @@ export default function Sidebar() {
               icon={s.icon}
               label={s.label}
               active={briefSection === s.id}
-              onClick={() => setBriefSection(s.id)}
+              onClick={() => setPicked({ path: pathname, section: s.id })}
             />
           ))}
           <div className="flex-1" />
@@ -239,77 +206,32 @@ export default function Sidebar() {
     )
   }
 
-  // ── Main sidebar ─────────────────────────────────────────────────────────
-
-  const [section, setSection] = useState<MainSection>(() => detectMainSection(pathname))
-  useEffect(() => { setSection(detectMainSection(pathname)) }, [pathname])
-
-  const mainSections: { id: MainSection; icon: React.ReactNode; label: string }[] = [
-    { id: 'home',     icon: <HomeIcon />,     label: 'Dashboard' },
-    { id: 'briefs',   icon: <DocumentIcon />, label: 'Briefs' },
-    { id: 'intel',    icon: <IntelIcon />,    label: 'Intelligence' },
-    { id: 'social',   icon: <SocialIcon />,   label: 'Saved & Notifications' },
-    { id: 'settings', icon: <SettingsIcon />, label: 'Settings' },
-  ]
+  // ── Main sidebar: one flat list, the feed first ─────────────────────────
+  const is = (href: string) => pathname === href || pathname.startsWith(`${href}/`)
 
   return (
-    <aside className="hidden md:flex w-56 bg-white dark:bg-gray-900 border-r border-gray-200 dark:border-white/10 shrink-0 overflow-hidden">
-      {/* Rail */}
-      <div className="w-14 shrink-0 flex flex-col items-center py-3 gap-1 border-r border-gray-100 dark:border-white/5">
-        {mainSections.map(s => (
-          <RailBtn
-            key={s.id}
-            icon={s.icon}
-            label={s.label}
-            active={section === s.id}
-            onClick={() => setSection(s.id)}
-          />
-        ))}
-        <div className="flex-1" />
-        <div className="pb-2 opacity-40">
-          <Image src="/logo-icon.png" alt="EIB" width={20} height={20} />
-        </div>
-      </div>
+    <aside className="hidden md:flex w-56 flex-col bg-white dark:bg-gray-900 border-r border-gray-200 dark:border-white/10 shrink-0 overflow-hidden">
+      <nav aria-label="Main" className="flex-1 overflow-y-auto py-3 px-2 space-y-0.5">
+        <NavLink href="/feed"         label="For you"        icon={<SmFeedIcon />}     active={is('/feed')} />
+        <NavLink href="/briefs"       label="Weekly briefs"  icon={<SmDocIcon />}      active={is('/briefs')} />
+        <NavLink href="/dashboard"    label="Dashboard"      icon={<SmChartIcon />}    active={is('/dashboard')} />
 
-      {/* Sub-nav */}
-      <div className="flex-1 flex flex-col overflow-hidden">
-        <div className="flex-1 overflow-y-auto py-3 px-2 space-y-0.5">
-          {section === 'home' && (
-            <>
-              <SubLabel label="Overview" />
-              <NavLink href="/dashboard" label="Dashboard" icon={<SmHomeIcon />} active={pathname === '/dashboard'} />
-            </>
-          )}
-          {section === 'briefs' && (
-            <>
-              <SubLabel label="Briefs" />
-              <NavLink href="/briefs" label="All Briefs" icon={<SmDocIcon />} active={pathname === '/briefs'} />
-            </>
-          )}
-          {section === 'intel' && (
-            <>
-              <SubLabel label="Intelligence" />
-              <NavLink href="/company-news" label="Company News"   icon={<SmNewsIcon />}     active={pathname === '/company-news'} />
-              <NavLink href="/internal"     label="Internal Intel" icon={<SmInternalIcon />} active={pathname === '/internal'} />
-            </>
-          )}
-          {section === 'social' && (
-            <>
-              <SubLabel label="My Activity" />
-              <NavLink href="/me"            label="My Page"        icon={<SmUsersIcon />} active={pathname === '/me'} />
-              <NavLink href="/saved"         label="Saved Articles" icon={<SmHeartIcon />} active={pathname === '/saved'} />
-              <NavLink href="/notifications" label="Notifications"  icon={<SmBellIcon />}  active={pathname === '/notifications'} />
-            </>
-          )}
-          {section === 'settings' && (
-            <>
-              <SubLabel label="Settings" />
-              <NavLink href="/profile"           label="Company Profile" icon={<SmBuildingIcon />} active={pathname === '/profile'} />
-              <NavLink href="/settings/schedule" label="Brief Schedule"  icon={<SmCalIcon />}      active={pathname.startsWith('/settings/schedule')} />
-              <NavLink href="/admin"             label="Admin"           icon={<SmAdminIcon />}    active={pathname === '/admin'} />
-            </>
-          )}
-        </div>
+        <SubLabel label="Intelligence" />
+        <NavLink href="/company-news" label="Company news"   icon={<SmNewsIcon />}     active={is('/company-news')} />
+        <NavLink href="/internal"     label="Internal intel" icon={<SmInternalIcon />} active={is('/internal')} />
+
+        <SubLabel label="You" />
+        <NavLink href="/saved"         label="Saved"          icon={<SmHeartIcon />}   active={is('/saved')} />
+        <NavLink href="/notifications" label="Notifications"  icon={<SmBellIcon />}    active={is('/notifications')} />
+        <NavLink href="/me"            label="My page"        icon={<SmUsersIcon />}   active={is('/me')} />
+
+        <SubLabel label="Settings" />
+        <NavLink href="/profile"           label="Company profile" icon={<SmBuildingIcon />} active={is('/profile')} />
+        <NavLink href="/settings/schedule" label="Brief schedule"  icon={<SmCalIcon />}      active={is('/settings/schedule')} />
+        <NavLink href="/admin"             label="Admin"           icon={<SmAdminIcon />}    active={is('/admin')} />
+      </nav>
+      <div className="px-4 py-3 opacity-40">
+        <Image src="/logo-icon.png" alt="EIB" width={20} height={20} />
       </div>
     </aside>
   )

@@ -103,6 +103,10 @@
     {
       "path": "/api/investor-relations/check",
       "schedule": "30 20 * * *"
+    },
+    {
+      "path": "/api/feed/cron",
+      "schedule": "0 5 * * *"
     }
   ]
 }

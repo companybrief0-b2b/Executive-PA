@@ -36,7 +36,7 @@ const BackIcon = () => (
 
 // ── Config ────────────────────────────────────────────────────────────────────
 const MAIN_TABS = [
-  { href: '/dashboard',    label: 'Dashboard', Icon: HomeIcon },
+  { href: '/feed',         label: 'For you',   Icon: HomeIcon },
   { href: '/briefs',       label: 'Briefs',    Icon: DocumentIcon },
   { href: '/company-news', label: 'News',      Icon: NewsIcon },
   { href: '/profile',      label: 'Profile',   Icon: BuildingIcon },
@@ -112,7 +112,7 @@ export default function MobileNav() {
     <nav className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white border-t border-gray-200 shadow-xl">
       <div className="flex">
         {MAIN_TABS.map(({ href, label, Icon }) => {
-          const active = pathname === href || (href !== '/dashboard' && pathname.startsWith(href))
+          const active = pathname === href || pathname.startsWith(`${href}/`)
           return (
             <Link
               key={href}
