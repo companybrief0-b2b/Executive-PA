@@ -89,7 +89,7 @@ function LoginForm() {
           ? 'Incorrect email or password.'
           : error.message)
       } else {
-        router.replace('/dashboard')
+        router.replace('/feed')
       }
     }
     setLoading(false)

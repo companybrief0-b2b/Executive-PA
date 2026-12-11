@@ -32,7 +32,7 @@ export default function ResetPasswordPage() {
     if (error) {
       setError(error.message)
     } else {
-      router.replace('/dashboard')
+      router.replace('/feed')
     }
   }
 
