@@ -53,6 +53,7 @@ const SmChipIcon    = () => <svg className="w-4 h-4" fill="none" stroke="current
 const SmSupplyIcon  = () => <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" /></svg>
 const SmMergeIcon   = () => <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M8 7h4m0 0V3m0 4l6 6m-6-6l-6 6m6 6v4m0-4l6-6m-6 6l-6-6" /></svg>
 const SmFeedIcon    = () => <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15z" /></svg>
+const SmLockIcon    = () => <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>
 const SmOverviewIcon= () => <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M4 6h16M4 10h16M4 14h16M4 18h16" /></svg>
 
 // ── Primitives ────────────────────────────────────────────────────────────────
@@ -218,6 +219,7 @@ export default function Sidebar() {
 
         <SubLabel label="Intelligence" />
         <NavLink href="/company-news" label="Company news"   icon={<SmNewsIcon />}     active={is('/company-news')} />
+        <NavLink href="/internal-data" label="Internal data"  icon={<SmLockIcon />}     active={is('/internal-data')} />
         <NavLink href="/internal"     label="Internal intel" icon={<SmInternalIcon />} active={is('/internal')} />
 
         <SubLabel label="You" />
