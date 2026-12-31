@@ -1,0 +1,26 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "module": "commonjs",
+    "moduleResolution": "node",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "lib": [
+      "es2020",
+      "dom"
+    ],
+    "types": [
+      "node"
+    ],
+    "outDir": "../.test-out",
+    "rootDir": ".."
+  },
+  "include": [
+    "./**/*.ts",
+    "../lib/internal-data/**/*.ts"
+  ],
+  "exclude": [
+    "../lib/internal-data/server.ts"
+  ]
+}
